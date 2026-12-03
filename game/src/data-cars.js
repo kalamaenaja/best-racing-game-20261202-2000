@@ -1,16 +1,65 @@
-// The 8 cars the player can pick. Each plays differently: top speed, acceleration,
-// grip capacity and boost tank trade against each other. Silhouette is drawn from `body`.
+// The 8 cars. Every car has a different top speed, acceleration, base grip and boost
+// strength, plus its own silhouette and paint, so the choice on the car-select screen
+// is a real tradeoff, not a colour swap. Stats are in px/s (speed) and px/s^2 (accel).
 export const CARS = [
-  { id: 'comet', name: 'COMET GT', color: '#ff3b30', body: 'coupe', topSpeed: 342, accel: 128, gripMax: 100, boostMax: 100, handling: 1.0, price: 0, blurb: 'Balanced all-rounder. Forgiving in the corners.' },
-  { id: 'falcon', name: 'FALCON F1', color: '#ff9f0a', body: 'openwheel', topSpeed: 368, accel: 142, gripMax: 88, boostMax: 90, handling: 1.12, price: 0, blurb: 'Fastest on the straight. Slides when grip runs low.' },
-  { id: 'badger', name: 'BADGER 4X4', color: '#34c759', body: 'truck', topSpeed: 318, accel: 118, gripMax: 128, boostMax: 110, handling: 0.9, price: 0, blurb: 'Grips like glue. Slow on the straight, fearless off-line.' },
-  { id: 'wasp', name: 'WASP KART', color: '#ffd60a', body: 'kart', topSpeed: 330, accel: 168, gripMax: 92, boostMax: 130, handling: 1.18, price: 0, blurb: 'Rocket acceleration, huge boost tank. Tiny and twitchy.' },
-  { id: 'orca', name: 'ORCA LMP', color: '#0a84ff', body: 'prototype', topSpeed: 356, accel: 134, gripMax: 104, boostMax: 100, handling: 1.06, price: 0, blurb: 'Endurance prototype. Strong everywhere, best nowhere.' },
-  { id: 'viper', name: 'VIPER S', color: '#bf5af2', body: 'coupe', topSpeed: 350, accel: 136, gripMax: 96, boostMax: 116, handling: 1.04, price: 0, blurb: 'Boost-hungry sprinter. Draft, boost, repeat.' },
-  { id: 'titan', name: 'TITAN HAULER', color: '#8e8e93', body: 'truck', topSpeed: 312, accel: 108, gripMax: 140, boostMax: 96, handling: 0.86, price: 0, blurb: 'A wall on wheels. Nobody pushes Titan off the line.' },
-  { id: 'zephyr', name: 'ZEPHYR EV', color: '#64d2ff', body: 'prototype', topSpeed: 360, accel: 150, gripMax: 94, boostMax: 124, handling: 1.08, price: 0, blurb: 'Silent electric punch. Instant torque out of every corner.' },
+  {
+    id: 'comet',
+    name: 'COMET R',
+    blurb: 'Balanced all-rounder. Forgiving in the rain.',
+    topSpeed: 318, accel: 155, grip: 100, boostPower: 1.0,
+    color: '#ff5252', dark: '#8f1d1d', shape: 'wedge',
+  },
+  {
+    id: 'falcon',
+    name: 'FALCON S',
+    blurb: 'Fastest on the straights, loose in the corners.',
+    topSpeed: 342, accel: 148, grip: 88, boostPower: 1.1,
+    color: '#00e5ff', dark: '#0a5f73', shape: 'dart',
+  },
+  {
+    id: 'viper',
+    name: 'VIPER X',
+    blurb: 'Rocket acceleration. Eats its tires alive.',
+    topSpeed: 322, accel: 178, grip: 92, boostPower: 1.15,
+    color: '#7dff5e', dark: '#2c6e1a', shape: 'wedge',
+  },
+  {
+    id: 'aurora',
+    name: 'AURORA GT',
+    blurb: 'Grips like glue. Slow to get going.',
+    topSpeed: 308, accel: 142, grip: 112, boostPower: 0.9,
+    color: '#c77dff', dark: '#4d2a86', shape: 'rounded',
+  },
+  {
+    id: 'thunder',
+    name: 'THUNDERBOLT',
+    blurb: 'Boost hits hardest. Grip fades fast under it.',
+    topSpeed: 330, accel: 160, grip: 94, boostPower: 1.3,
+    color: '#ffd400', dark: '#8a6d00', shape: 'longnose',
+  },
+  {
+    id: 'nebula',
+    name: 'NEBULA',
+    blurb: 'Smooth and steady. Never slides, never sprints.',
+    topSpeed: 312, accel: 150, grip: 106, boostPower: 0.95,
+    color: '#ff8fd1', dark: '#7a2b57', shape: 'rounded',
+  },
+  {
+    id: 'hornet',
+    name: 'HORNET',
+    blurb: 'Darts through chicanes. Tiny top speed.',
+    topSpeed: 300, accel: 170, grip: 104, boostPower: 1.0,
+    color: '#ff9f1c', dark: '#8a5200', shape: 'dart',
+  },
+  {
+    id: 'phoenix',
+    name: 'PHOENIX',
+    blurb: 'The veteran. Good everywhere, best nowhere.',
+    topSpeed: 324, accel: 158, grip: 98, boostPower: 1.05,
+    color: '#f2f5fa', dark: '#5d6b80', shape: 'longnose',
+  },
 ];
 
 export function carById(id) {
-  return CARS.find((car) => car.id === id) ?? CARS[0];
+  return CARS.find((c) => c.id === id) || CARS[0];
 }

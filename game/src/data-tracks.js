@@ -1,39 +1,63 @@
-// The 6 tracks. Each is a closed loop of control points (world units, 2400 x 1600 arena)
-// sampled into a dense centerline by track.js. Shapes are deliberately different:
-// an oval, a hairpin city, switchbacks, sweepers, a 90-degree street circuit, a ridge mix.
+// The 6 tracks. Each is a closed loop of control points (world pixels, ~2600x1800 world)
+// joined by a Catmull-Rom spline. The shapes are deliberately different — oval, S-curves,
+// hairpins, chicanes, sweepers, tight mountain twists — so a screenshot of any one of them
+// is recognisable at a glance. bestLap is filled in by the autopilot sim (sim.mjs) and
+// shown on the track-select screen.
 export const TRACKS = [
   {
-    id: 'sunset-oval', name: 'SUNSET OVAL', shape: 'High-speed oval', lengthLabel: '3.2 km',
-    bestLap: 26.5, points: [[300, 400], [600, 220], [1200, 180], [1800, 200], [2100, 380], [2100, 700], [1900, 950], [1200, 1000], [600, 980], [320, 760]],
-    surface: 'sunset', sky: '#ff9f5a', ground: '#3d8b40',
+    id: 'sunset', name: 'SUNSET OVAL', desc: 'Flat-out oval. Drafting decides it.',
+    points: [
+      [153, 900], [287, 360], [895, 198], [1705, 198], [2313, 360],
+      [2448, 900], [2313, 1440], [1705, 1602], [895, 1602], [287, 1440],
+    ],
+    laps: 3, grip: 1.0, weather: 'clear', bestLap: 20.32,
   },
   {
-    id: 'harbor-hairpins', name: 'HARBOR HAIRPINS', shape: 'City hairpins', lengthLabel: '4.4 km',
-    bestLap: 37.3, points: [[300, 300], [900, 260], [1500, 300], [2050, 320], [2100, 620], [1600, 640], [1550, 900], [2050, 940], [2050, 1180], [1200, 1200], [700, 1150], [650, 850], [300, 800]],
-    surface: 'city', sky: '#7fb3e8', ground: '#5a6b7a',
+    id: 'harbor', name: 'HARBOR S', desc: 'S-curves past the docks. Brake late, twice.',
+    points: [
+      [153, 900], [355, 333], [963, 252], [1368, 495], [1570, 711],
+      [1908, 441], [2313, 360], [2448, 900], [2245, 1508], [1570, 1602],
+      [1165, 1278], [828, 1602], [287, 1440],
+    ],
+    laps: 3, grip: 0.98, weather: 'cloud', bestLap: 24.23,
   },
   {
-    id: 'canyon-switchbacks', name: 'CANYON SWITCHBACKS', shape: 'Mountain S-curves', lengthLabel: '4.2 km',
-    bestLap: 35.8, points: [[400, 350], [1000, 280], [1500, 420], [1100, 620], [600, 600], [900, 820], [1500, 780], [2050, 850], [1900, 1100], [1200, 1150], [650, 1050], [380, 800]],
-    surface: 'canyon', sky: '#e8a56b', ground: '#a8763e',
+    id: 'canyon', name: 'CANYON HAIRPIN', desc: 'Two hairpins cut into the rock. Grip is king.',
+    points: [
+      [220, 900], [355, 293], [1165, 158], [1975, 225], [2380, 630],
+      [2178, 900], [2380, 1170], [1975, 1575], [1165, 1643], [355, 1508],
+      [153, 1103],
+    ],
+    laps: 3, grip: 0.97, weather: 'heat', bestLap: 24,
   },
   {
-    id: 'jungle-loop', name: 'JUNGLE LOOP', shape: 'Long sweepers + chicane', lengthLabel: '3.6 km',
-    bestLap: 33.1, points: [[350, 500], [800, 250], [1500, 220], [2050, 420], [2000, 800], [1500, 950], [1700, 1150], [1100, 1200], [700, 1000], [900, 800], [500, 850]],
-    surface: 'jungle', sky: '#8fd0ff', ground: '#2c6e35',
+    id: 'city', name: 'CITY CHICANE', desc: 'Concrete chicanes. One mistake, one wall.',
+    points: [
+      [220, 360], [625, 198], [1030, 387], [1435, 198], [1975, 333],
+      [2380, 360], [2583, 900], [2380, 1440], [1840, 1602], [1435, 1413],
+      [895, 1602], [490, 1467], [220, 1440], [18, 900],
+    ],
+    laps: 3, grip: 1.0, weather: 'clear', bestLap: 23.02,
   },
   {
-    id: 'neon-docks', name: 'NEON DOCKS', shape: '90-degree street circuit', lengthLabel: '5.0 km',
-    bestLap: 42.4, points: [[350, 300], [1200, 300], [2050, 300], [2050, 700], [1300, 700], [1300, 1050], [2050, 1050], [2050, 1200], [600, 1200], [600, 800], [350, 800]],
-    surface: 'night', sky: '#1b2340', ground: '#232a3d',
+    id: 'forest', name: 'FOREST LOOP', desc: 'Long sweepers under the trees. Carry speed.',
+    points: [
+      [85, 900], [287, 252], [1030, 131], [1840, 198], [2515, 427],
+      [2650, 900], [2448, 1440], [1705, 1643], [895, 1575], [153, 1373],
+    ],
+    laps: 3, grip: 0.99, weather: 'fog', bestLap: 21.9,
   },
   {
-    id: 'storm-ridge', name: 'STORM RIDGE', shape: 'Fast sweepers + hairpin', lengthLabel: '3.5 km',
-    bestLap: 31.9, points: [[300, 450], [900, 250], [1600, 280], [2100, 500], [2050, 900], [1500, 800], [1400, 1150], [800, 1180], [700, 850], [350, 900]],
-    surface: 'ridge', sky: '#9aa5b1', ground: '#4a6741',
+    id: 'ridge', name: 'STORM RIDGE', desc: 'Tight mountain twists in the storm. Survive it.',
+    points: [
+      [220, 765], [490, 225], [1030, 158], [1435, 427], [1840, 198],
+      [2313, 360], [2583, 765], [2380, 1170], [1908, 1035], [1705, 1440],
+      [1165, 1643], [625, 1440], [355, 1103], [153, 968],
+    ],
+    laps: 3, grip: 0.96, weather: 'storm', bestLap: 25.25,
   },
 ];
 
 export function trackById(id) {
-  return TRACKS.find((track) => track.id === id) ?? TRACKS[0];
+  return TRACKS.find((t) => t.id === id) || TRACKS[0];
 }
